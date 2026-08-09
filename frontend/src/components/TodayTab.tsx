@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { saveDailyLog } from "../api";
+import { saveDailyLog, getLocalDateString } from "../api";
 import type { DailyLog } from "../api";
 import { Flame, Droplet, Moon, Activity, Plus, Check } from "lucide-react";
 
@@ -53,7 +53,7 @@ const ProgressRing: React.FC<ProgressRingProps> = ({ value, max, color, icon, un
 };
 
 export const TodayTab: React.FC<TodayTabProps> = ({ initialLog, onLogUpdated, onNavigateToWorkout, currentWeek, streak }) => {
-  const dateStr = new Date().toISOString().split("T")[0];
+  const dateStr = getLocalDateString();
   
   // Local state for daily logger
   const [log, setLog] = useState<DailyLog>({
@@ -128,6 +128,11 @@ export const TodayTab: React.FC<TodayTabProps> = ({ initialLog, onLogUpdated, on
     updateLogField({ WaterActual: newVal });
   };
 
+  const getFormattedDate = () => {
+    const options: Intl.DateTimeFormatOptions = { weekday: 'long', month: 'short', day: 'numeric' };
+    return new Date().toLocaleDateString('en-US', options);
+  };
+
   return (
     <div className="animate-fade-in" style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "20px" }}>
       
@@ -135,7 +140,7 @@ export const TodayTab: React.FC<TodayTabProps> = ({ initialLog, onLogUpdated, on
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <div>
           <h2 style={{ fontSize: "20px", fontWeight: 700 }}>Today's Hub</h2>
-          <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>Week {currentWeek} of 12 &bull; Sunday, Aug 9</span>
+          <span style={{ fontSize: "12px", color: "var(--text-secondary)" }}>Week {currentWeek} of 12 &bull; {getFormattedDate()}</span>
         </div>
         <div style={{
           background: "rgba(255,255,255,0.05)",
