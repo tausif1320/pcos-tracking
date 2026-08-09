@@ -1,0 +1,17 @@
+# Node dependencies
+node_modules/
+
+# Python Virtual Environment
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Local Database (each install creates its own sheet)
+pcos_tracker_data.xlsx
+
+# System / IDE generated files
+.system_generated/
+.tempmediaStorage/
+dist/
+.DS_Store
